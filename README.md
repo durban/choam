@@ -324,12 +324,13 @@ Throughout the library, we are assuming the following:
     - versions ⩾ 17
     - tested on OpenJDK, Graal, and OpenJ9 (but should work on others)
     - for secure random number generation, either the `Windows-PRNG`
-      or (`/dev/random` and `/dev/urandom`) need to be available
+      _or_ (`/dev/random` _and_ `/dev/urandom`) need to be available
   - Scala.js:
     - works, but not really interesting (we assume no multithreading)
     - provided to make cross-compiling easier for projects which use CHOAM
     - for secure random number generation, a `java.security.SecureRandom`
       implementation needs to be available (see [here](https://github.com/scala-js/scala-js-java-securerandom))
+    - the WebAssembly backend is untested (for now)
   - Scala Native:
     - completely experimental
     - completely untested on Windows
@@ -340,7 +341,7 @@ Throughout the library, we are assuming the following:
 
 ### Lock-freedom
 
-`Rxn`s are lock-free by construction, if the following assumptions hold
+`Rxn`s are lock-free by construction (on the JVM), if the following assumptions hold
 (in addition to the [general assumptions above](#general-assumptions)):
 
 - No "infinite loops" are created (e.g., by infinitely recursive `flatMap`s)
@@ -352,18 +353,22 @@ Throughout the library, we are assuming the following:
   - GC and classloading
     - in practice, the GC sometimes probably uses locks
     - and classloaders sometimes also might use locks
+  - class initialization
+    - initialization is [defined by the JVM spec to involve a lock](
+      https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.5);
+      we can't do anything about this
   - `ThreadLocalRandom`, `ThreadLocal`
 - Certain `Rxn` operations require extra assumptions:
   - `Rxn.slowRandom` and `UUIDGen` use the OS RNG; in practice this might block
     (although we *really* try to use the non-blocking ones)
   - in `AsyncReactive` we assume that calling a Cats Effect `Async` callback is lock-free
-    (in `cats.effect.IO`, as of version 3.6.3, this is not technically true)
-- Executing a `Rxn` with a `Rxn.Strategy` other than `Rxn.Strategy.Spin`
+    (e.g., in `cats.effect.IO`, as of version 3.7.1, this is not technically true)
+- Executing a `Rxn` with a `RetryStrategy` other than `RetryStrategy.spin`
   is not necessarily lock-free
 - Only the default `Mcas` is lock-free, other `Mcas` implementations may not be
 
 Also note, that while `Rxn` operations are lock-free (if these assumptions hold),
 operations in an async `F[_]` effect might not be lock-free (an obvious example is
-`Promise#get`, which is a possibly [fiber blocking
+`Promise#getF`, which is a possibly [fiber blocking
 ](https://typelevel.org/cats-effect/docs/thread-model#fiber-blocking-previously-semantic-blocking)
 async `F[A]`, and *not* a `Rxn`).
