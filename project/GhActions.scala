@@ -33,5 +33,6 @@ object GhActions {
     (uploadArtifactRef.owner, uploadArtifactRef.repo) -> uploadArtifactRef.ref,
     ("sbt", "setup-sbt") -> "95665340d6dfc3a033181b5434050fc8f64a0fa3", // 1.6.0
     ("scalacenter", "sbt-dependency-submission") -> "d84eef4c09e633bcf5f113bcad7fd5e9af1baee9", // 3.2.3
+    ("carabiner-dev", "actions/ampel/verify") -> "32587e82f960d49b36101e8c45d1956e511965d3", // 1.2.9; sbt/setup-sbt is pinned to this
   )
 }
