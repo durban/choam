@@ -17,7 +17,7 @@
 
 val sbtTypelevelVersion = "0.8.7" // https://github.com/typelevel/sbt-typelevel
 
-addSbtPlugin("pl.project13.scala" % "sbt-jmh" % "0.4.8") // https://github.com/sbt/sbt-jmh
+addSbtPlugin("com.github.sbt" % "sbt-jmh" % "0.4.9") // https://github.com/sbt/sbt-jmh
 addSbtPlugin("pl.project13.scala" % "sbt-jcstress" % "0.2.0")
 addSbtPlugin("pl.project13.sbt" % "sbt-jol" %  "0.1.4")
 addSbtPlugin("io.crashbox" % "sbt-gpg" % "0.2.1") // https://github.com/jodersky/sbt-gpg
@@ -32,12 +32,12 @@ addSbtPlugin("org.typelevel" % "sbt-typelevel-github-actions" % sbtTypelevelVers
 addSbtPlugin("org.typelevel" % "sbt-typelevel-ci" % sbtTypelevelVersion)
 addSbtPlugin("org.scalameta" % "sbt-scalafmt" % "2.6.2") // https://github.com/scalameta/sbt-scalafmt
 addSbtPlugin("com.github.sbt" % "sbt-header" % "5.11.0") // https://github.com/sbt/sbt-header
-addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.9") // https://github.com/scalacenter/sbt-scalafix
+addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.10") // https://github.com/scalacenter/sbt-scalafix
 addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0") // https://github.com/portable-scala/sbt-crossproject
 addSbtPlugin("org.portable-scala" % "sbt-scala-native-crossproject" % "1.4.0") // -"-
-addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.22.0") // https://www.scala-js.org/
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.12") // https://github.com/scala-native/scala-native
+addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0") // https://www.scala-js.org/
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13") // https://github.com/scala-native/scala-native
 addSbtPlugin("com.github.sbt" % "sbt-native-packager" % "1.13.0") // https://github.com/sbt/sbt-native-packager
-addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.13.2") // https://github.com/sbt/sbt-buildinfo
+addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.14.0") // https://github.com/sbt/sbt-buildinfo
 
 ThisBuild / semanticdbEnabled := true
