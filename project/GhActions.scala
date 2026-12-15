@@ -20,7 +20,7 @@ import org.typelevel.sbt.gha.UseRef
 object GhActions {
 
   val uploadArtifactRef: UseRef.Public =
-    UseRef.Public("actions", "upload-artifact", "cf430e030ddbb5b0abf93d22962f4752f3646cd9") // 7.0.2
+    UseRef.Public("actions", "upload-artifact", "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a") // 7.0.1
 
   val additionalParams: Map[(String, String), Map[String, String]] = Map(
     ("actions", "checkout") -> Map("persist-credentials" -> "false"),
@@ -34,5 +34,6 @@ object GhActions {
     ("sbt", "setup-sbt") -> "95665340d6dfc3a033181b5434050fc8f64a0fa3", // 1.6.0
     ("scalacenter", "sbt-dependency-submission") -> "d84eef4c09e633bcf5f113bcad7fd5e9af1baee9", // 3.2.3
     ("carabiner-dev", "actions/ampel/verify") -> "32587e82f960d49b36101e8c45d1956e511965d3", // 1.2.9; sbt/setup-sbt is pinned to this
+    ("carabiner-dev", "actions/install/ampel") -> "d6d91c5c88723021a8798392cb9780c89ff6fdad", // 1.2.7 (?)
   )
 }
