@@ -186,6 +186,7 @@ private[choam] object GenWaitList { // TODO: should support AllocationStrategy
   }
 
   private[choam] final class Flag private (private[this] var value: Boolean) {
+    // TODO: what happens if `set` is executed, then the whole Rxn is retried? (It won't roll back. Is that a problem?)
     def set: Rxn[Unit] = Rxn.unsafe.delay { this.value = true }
     def isSet: Rxn[Boolean] = Rxn.unsafe.delay { this.value }
     private[GenWaitList] def unsafeIsSet(): Boolean = { this.value }
