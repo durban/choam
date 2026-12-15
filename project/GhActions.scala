@@ -20,18 +20,18 @@ import org.typelevel.sbt.gha.UseRef
 object GhActions {
 
   val uploadArtifactRef: UseRef.Public =
-    UseRef.Public("actions", "upload-artifact", "330a01c490aca151604b8cf639adc76d48f6c5d4") // 5.0.0
+    UseRef.Public("actions", "upload-artifact", "cf430e030ddbb5b0abf93d22962f4752f3646cd9") // 7.0.2
 
   val additionalParams: Map[(String, String), Map[String, String]] = Map(
     ("actions", "checkout") -> Map("persist-credentials" -> "false"),
   )
 
   val refVersionMapping: Map[(String, String), String] = Map(
-    ("actions", "cache") -> "0057852bfaa89a56745cba8c7296529d2fc39830", // 4.3.0; sbt/setup-sbt is pinned to this
-    ("actions", "checkout") -> "08c6903cd8c0fde910a37f88322edcfb5dd907a8", // 5.0.0
-    ("actions", "setup-java") -> "dded0888837ed1f317902acf8a20df0ad188d165", // 5.0.0
+    ("actions", "cache") -> "55cc8345863c7cc4c66a329aec7e433d2d1c52a9", // 6.1.0; sbt/setup-sbt is pinned to this
+    ("actions", "checkout") -> "3d3c42e5aac5ba805825da76410c181273ba90b1", // 7.0.1
+    ("actions", "setup-java") -> "d1374f8ac74474200d16ef8ecee22c7ae7a51880", // 6.3.0
     (uploadArtifactRef.owner, uploadArtifactRef.repo) -> uploadArtifactRef.ref,
-    ("sbt", "setup-sbt") -> "3e125ece5c3e5248e18da9ed8d2cce3d335ec8dd", // 1.1.14
-    ("scalacenter", "sbt-dependency-submission") -> "64084844d2b0a9b6c3765f33acde2fbe3f5ae7d3", // 3.1.0
+    ("sbt", "setup-sbt") -> "95665340d6dfc3a033181b5434050fc8f64a0fa3", // 1.6.0
+    ("scalacenter", "sbt-dependency-submission") -> "d84eef4c09e633bcf5f113bcad7fd5e9af1baee9", // 3.2.3
   )
 }
