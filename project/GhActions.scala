@@ -36,5 +36,6 @@ object GhActions {
     ("carabiner-dev", "actions/ampel/verify") -> "32587e82f960d49b36101e8c45d1956e511965d3", // 1.2.9; sbt/setup-sbt is pinned to this
     ("carabiner-dev", "actions/install/ampel") -> "d6d91c5c88723021a8798392cb9780c89ff6fdad", // 1.2.7 (?)
     ("carabiner-dev", "actions/install/download-and-verify") -> "2fec8bd8e1dcfdea26080648070b4827f1fa0584", // 1.2.6 (?)
+    ("carabiner-dev", "actions/install/ampel-bootstrap") -> "16009dca48ac369882d4333f1d15d7cd3a4ded31", // 1.2.4 (?)
   )
 }
