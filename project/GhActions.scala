@@ -35,5 +35,6 @@ object GhActions {
     ("scalacenter", "sbt-dependency-submission") -> "d84eef4c09e633bcf5f113bcad7fd5e9af1baee9", // 3.2.3
     ("carabiner-dev", "actions/ampel/verify") -> "32587e82f960d49b36101e8c45d1956e511965d3", // 1.2.9; sbt/setup-sbt is pinned to this
     ("carabiner-dev", "actions/install/ampel") -> "d6d91c5c88723021a8798392cb9780c89ff6fdad", // 1.2.7 (?)
+    ("carabiner-dev", "actions/install/download-and-verify") -> "2fec8bd8e1dcfdea26080648070b4827f1fa0584", // 1.2.6 (?)
   )
 }
