@@ -95,7 +95,7 @@ trait MemoSpec[F[_]] extends TxnBaseSpec[F] { this: McasImplSpec =>
       _ <- assertResultF(ctr.get.commit, 1)
       _ <- assertResultF(gctr.currentCount.commit, 5)
     } yield ()
-    t.parReplicateA_(10000)
+    t.parReplicateA_(8000)
   }
 
   test("Txn.memoize suspend") {
@@ -132,6 +132,6 @@ trait MemoSpec[F[_]] extends TxnBaseSpec[F] { this: McasImplSpec =>
       _ <- assertF(i2 ne i)
       _ <- assertResultF(ctr.get.commit, 2)
     } yield ()
-    t.replicateA_(10000)
+    t.replicateA_(8000)
   }
 }

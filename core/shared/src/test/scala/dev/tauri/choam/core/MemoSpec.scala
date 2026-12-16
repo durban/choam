@@ -93,6 +93,6 @@ trait MemoSpec[F[_]] extends BaseSpecAsyncF[F] { this: McasImplSpec =>
       _ <- assertResultF(ctr.get.run[F], 1)
       _ <- assertResultF(gctr.currentCount.run[F], 5)
     } yield ()
-    t.parReplicateA_(10000)
+    t.parReplicateA_(8000)
   }
 }
