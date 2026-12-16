@@ -916,6 +916,15 @@ lazy val commonSettings = Seq[Setting[_]](
     // TODO: experiment with -Ydelambdafy:inline for performance
     // TODO: experiment with -Yno-predef and/or -Yno-imports
   ),
+  libraryDependencies ++= (
+    if (ScalaArtifacts.isScala3(scalaVersion.value)) {
+      // TODO:0.5: remove this:
+      // this is to stop dependabot from complaining until dotty upgrades:
+      Seq("org.jline" % "jline-reader" % "4.3.1")
+    } else {
+      Nil
+    }
+  ),
   scalacOptions ++= (
     if (!ScalaArtifacts.isScala3(scalaVersion.value)) {
       // 2.13:
