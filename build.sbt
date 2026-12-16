@@ -894,7 +894,7 @@ lazy val commonSettingsNative = Seq[Setting[_]](
     config
       .withGC(GC.immix)
       .withGarbageCollectorConfig(_.withLogLevel(GarbageCollectorConfig.LogLevel.Info))
-      .withMode(Mode.debug)
+      .withMode(Mode.releaseFast)
       .withMultithreading(true)
       .withSourceLevelDebuggingConfig(_.enableAll)
       .withCompileOptions(_ ++ Seq(
