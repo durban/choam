@@ -26,7 +26,7 @@ import com.typesafe.tools.mima.core.{
   IncompatibleMethTypeProblem,
 }
 
-import scala.scalanative.build.{ Mode, GC }
+import scala.scalanative.build.{ Mode, GC, GarbageCollectorConfig }
 import sbt.ProjectReference
 import sbtcrossproject.CrossProject
 
@@ -893,6 +893,7 @@ lazy val commonSettingsNative = Seq[Setting[_]](
   nativeConfig ~= { config =>
     config
       .withGC(GC.immix)
+      .withGarbageCollectorConfig(_.withLogLevel(GarbageCollectorConfig.LogLevel.Info))
       .withMode(Mode.debug)
       .withMultithreading(true)
       .withSourceLevelDebuggingConfig(_.enableAll)
