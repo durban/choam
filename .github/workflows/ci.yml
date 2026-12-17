@@ -27,12 +27,12 @@ jobs:
     strategy:
       matrix:
         os:
-          - ubuntu-24.04-arm
-          - ubuntu-24.04
+          - ubuntu-26.04-arm
+          - ubuntu-26.04
           - windows-2025
           - windows-11-arm
-          - macos-15
-          - macos-15-intel
+          - macos-26
+          - macos-26-intel
         scala: [2.13, 3]
         java:
           - temurin@17
@@ -43,15 +43,19 @@ jobs:
           - semeru@26
         ci: [ciJVM, ciJS, ciNative]
         include:
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             java: temurin@26
             scala: 2.13
             ci: ciJVM
-          - os: macos-15-intel
-            java: microsoft@25
+          - os: ubuntu-26.04
+            java: temurin@26
             scala: 2.13
             ci: ciNative
-          - os: macos-15
+          - os: macos-26-intel
+            java: microsoft@25
+            scala: 2.13
+            ci: ciJVM
+          - os: macos-26
             java: temurin@26
             scala: 2.13
             ci: ciJS
@@ -59,11 +63,11 @@ jobs:
             java: temurin@26
             scala: 2.13
             ci: ciJVM
-          - os: macos-15
+          - os: macos-26
             java: temurin@26
             scala: 2.13
-            ci: ciNative
-          - os: ubuntu-24.04
+            ci: ciJVM
+          - os: macos-26
             java: temurin@26
             scala: 2.13
             ci: ciNative
@@ -71,14 +75,10 @@ jobs:
             java: temurin@26
             scala: 2.13
             ci: ciJS
-          - os: macos-15
-            java: temurin@26
-            scala: 2.13
-            ci: ciJVM
-          - os: macos-15-intel
+          - os: macos-26-intel
             java: microsoft@25
             scala: 2.13
-            ci: ciJVM
+            ci: ciNative
           - os: windows-11-arm
             java: microsoft@25
             scala: 2.13
@@ -87,34 +87,30 @@ jobs:
             java: temurin@26
             scala: 3
             ci: ciJVM
-          - os: ubuntu-24.04
-            java: temurin@26
+          - os: macos-26-intel
+            java: microsoft@25
             scala: 3
-            ci: ciJVM
-          - os: macos-15
+            ci: ciNative
+          - os: macos-26
             java: temurin@26
             scala: 3
             ci: ciJS
-          - os: macos-15-intel
-            java: microsoft@25
-            scala: 3
-            ci: ciNative
-          - os: macos-15
-            java: temurin@26
-            scala: 3
-            ci: ciNative
-          - os: macos-15
+          - os: ubuntu-26.04
             java: temurin@26
             scala: 3
             ci: ciJVM
-          - os: ubuntu-24.04
+          - os: macos-26
             java: temurin@26
             scala: 3
-            ci: ciNative
-          - os: macos-15-intel
+            ci: ciJVM
+          - os: macos-26-intel
             java: microsoft@25
             scala: 3
             ci: ciJVM
+          - os: macos-26
+            java: temurin@26
+            scala: 3
+            ci: ciNative
           - os: windows-2025
             java: temurin@26
             scala: 3
@@ -123,12 +119,16 @@ jobs:
             java: microsoft@25
             scala: 3
             ci: ciJVM
+          - os: ubuntu-26.04
+            java: temurin@26
+            scala: 3
+            ci: ciNative
         exclude:
           - os: windows-2025
           - os: windows-11-arm
-          - os: macos-15
-          - os: macos-15-intel
-          - os: ubuntu-24.04
+          - os: macos-26
+          - os: macos-26-intel
+          - os: ubuntu-26.04
           - java: graalvm@21
             scala: 3
           - java: microsoft@25
@@ -271,7 +271,7 @@ jobs:
         shell: bash
         run: 'sbt -v -Dsbt.server.forcestart=true ''++ ${{ matrix.scala }}'' -J-Xgcpolicy:balanced ''${{ matrix.ci }}'''
 
-      - if: (matrix.os == 'ubuntu-24.04-arm') && (matrix.java == 'temurin@26') && (matrix.scala == '2.13.18')
+      - if: (matrix.os == 'ubuntu-26.04-arm') && (matrix.java == 'temurin@26') && (matrix.scala == '2.13.18')
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' checkScalafix
 
@@ -279,40 +279,40 @@ jobs:
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' runLincheckTests
 
-      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressMcas'))
+      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressMcas'))
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' stressMcas/Jcstress/run
 
-      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressCore'))
+      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressCore'))
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' stressCore/Jcstress/run
 
-      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressData'))
+      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressData'))
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' stressData/Jcstress/run
 
-      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressAsync'))
+      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressAsync'))
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' stressAsync/Jcstress/run
 
-      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressExperiments'))
+      - if: (matrix.ci == 'ciJVM') && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && (contains(github.event.head_commit.message, 'stressExperiments'))
         shell: bash
         run: sbt -v -Dsbt.server.forcestart=true '++ ${{ matrix.scala }}' stressExperiments/Jcstress/run
 
       - name: Upload JCStress results
-        if: (success() || failure()) && (((matrix.os == 'macos-15') || (matrix.os == 'ubuntu-24.04-arm') || (matrix.os == 'ubuntu-24.04')) && (matrix.java == 'temurin@26')) && ((contains(github.event.head_commit.message, 'stressMcas') || contains(github.event.head_commit.message, 'stressCore') || contains(github.event.head_commit.message, 'stressData') || contains(github.event.head_commit.message, 'stressAsync') || contains(github.event.head_commit.message, 'stressExperiments'))) && (matrix.ci == 'ciJVM')
+        if: (success() || failure()) && (((matrix.os == 'macos-26') || (matrix.os == 'ubuntu-26.04-arm') || (matrix.os == 'ubuntu-26.04')) && (matrix.java == 'temurin@26')) && ((contains(github.event.head_commit.message, 'stressMcas') || contains(github.event.head_commit.message, 'stressCore') || contains(github.event.head_commit.message, 'stressData') || contains(github.event.head_commit.message, 'stressAsync') || contains(github.event.head_commit.message, 'stressExperiments'))) && (matrix.ci == 'ciJVM')
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: jcstress-results-${{ matrix.os }}-${{ matrix.scala }}-${{ matrix.java }}
           path: results/
 
       - name: ZIP Graal dumps
-        if: (success() || failure()) && (matrix.os == 'ubuntu-24.04-arm') && (matrix.java == 'graalvm@25')
+        if: (success() || failure()) && (matrix.os == 'ubuntu-26.04-arm') && (matrix.java == 'graalvm@25')
         shell: bash
         run: zip -r graal_dumps.zip . -i 'graal_dumps/*'
 
       - name: Upload Graal dumps
-        if: (success() || failure()) && (matrix.os == 'ubuntu-24.04-arm') && (matrix.java == 'graalvm@25') && (matrix.ci == 'ciJVM')
+        if: (success() || failure()) && (matrix.os == 'ubuntu-26.04-arm') && (matrix.java == 'graalvm@25') && (matrix.ci == 'ciJVM')
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: graal-dumps-${{ matrix.os }}-${{ matrix.scala }}-${{ matrix.java }}
@@ -324,7 +324,7 @@ jobs:
     if: github.event.repository.fork == false && github.event_name != 'pull_request'
     strategy:
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-26.04]
         java: [temurin@26]
     runs-on: ${{ matrix.os }}
     permissions:

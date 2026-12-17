@@ -46,12 +46,12 @@ val jvmOpenj9Latest = JavaSpec.semeru("26")
 val jvmOpenj9s = List(jvmOpenj9Latest)
 
 // CI OS versions:
-val linux = "ubuntu-24.04-arm" // ARM64
-val linux86 = "ubuntu-24.04" // x86_64
+val linux = "ubuntu-26.04-arm" // ARM64
+val linux86 = "ubuntu-26.04" // x86_64
 val windows = "windows-2025" // x86_64
 val windowsArm = "windows-11-arm" // ARM64
-val macos = "macos-15" // ARM64
-val macosIntel = "macos-15-intel" // x86_64
+val macos = "macos-26" // ARM64
+val macosIntel = "macos-26-intel" // x86_64
 
 val TestInternal = "test-internal"
 val CCTT = s"compile->compile;${TestInternal}->${TestInternal}"
