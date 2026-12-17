@@ -1094,14 +1094,14 @@ lazy val dependencies = new {
   val catsVersion = "2.13.0" // https://github.com/typelevel/cats
   val catsEffectVersion = "3.7.1" // https://github.com/typelevel/cats-effect
   val catsCollectionsVersion = "0.9.10" // https://github.com/typelevel/cats-collections
-  val fs2Version = "3.14.0" // https://github.com/typelevel/fs2
+  val fs2Version = "3.16.0" // https://github.com/typelevel/fs2
   val scalacheckEffectVersion = "2.1.0" // https://github.com/typelevel/scalacheck-effect
   val jcstressVersion = "0.16" // https://github.com/openjdk/jcstress
   val jmhVersion = "1.37" // https://github.com/openjdk/jmh
   val jolVersion = "0.17" // https://github.com/openjdk/jol
   val scalaJsLocaleVersion = "1.6.0" // https://github.com/cquiroz/scala-java-locales
-  val scalaJsTimeVersion = "2.8.0" // https://github.com/cquiroz/scala-java-time
-  val zioVersion = "2.1.27" // https://github.com/zio/zio
+  val scalaJsTimeVersion = "2.11.0" // https://github.com/cquiroz/scala-java-time
+  val zioVersion = "2.1.28" // https://github.com/zio/zio
 
   val catsKernel = Def.setting("org.typelevel" %%% "cats-kernel" % catsVersion)
   val catsCore = Def.setting("org.typelevel" %%% "cats-core" % catsVersion)
@@ -1134,21 +1134,12 @@ lazy val dependencies = new {
 
   val scalaStm = Def.setting("org.scala-stm" %%% "scala-stm" % "0.11.1") // https://github.com/scala-stm/scala-stm
   val catsStm = Def.setting("io.github.timwspence" %%% "cats-stm" % "0.13.4") // https://github.com/TimWSpence/cats-stm
-  val zioCats = Def.setting("dev.zio" %%% "zio-interop-cats" % "23.1.0.14") // https://github.com/zio/interop-cats // TODO: this now supports SN
+  val zioCats = Def.setting("dev.zio" %%% "zio-interop-cats" % "23.1.0.15") // https://github.com/zio/interop-cats // TODO: this now supports SN
   val zioStm = Def.setting("dev.zio" %%% "zio" % zioVersion)
   val zioEverything = Def.setting[Seq[ModuleID]](Seq(
-    Seq(
-      zioCats.value,
-      zioStm.value,
-    ),
-    if (ScalaArtifacts.isScala3(scalaVersion.value)) {
-      // on dotty, zio-interop-cats depends on a vulnerable
-      // version of fs2-io, so we pull in a fixed version:
-      Seq(fs2Io.value)
-    } else {
-      Nil
-    },
-  ).flatten)
+    zioCats.value,
+    zioStm.value,
+  ))
 
   val macros = Def.setting[Seq[ModuleID]] {
     if (ScalaArtifacts.isScala3(scalaVersion.value)) {
