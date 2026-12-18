@@ -104,7 +104,7 @@ trait TPromiseSpec[F[_]] extends TxnBaseSpec[F] { this: McasImplSpec =>
         true
       }
     } yield someWasCancelled
-    t.replicateA(if (isJvm()) 400 else 10).flatMap { cancellations =>
+    t.replicateA(if (isJvm()) 300 else 10).flatMap { cancellations =>
       assertF(cancellations.exists(ok => ok))
     }
   }
