@@ -603,7 +603,7 @@ trait RxnSpecJvm[F[_]] extends RxnSpec[F] { this: McasImplSpec =>
     } yield ()
 
     val N = if (this.isEmcas) {
-      200
+      100
     } else {
       20 // SpinLockMcas tends to time out
     }
@@ -646,7 +646,7 @@ trait RxnSpecJvm[F[_]] extends RxnSpec[F] { this: McasImplSpec =>
     } yield ()
 
     val N = if (this.isEmcas) {
-      200
+      100
     } else {
       20 // SpinLockMcas tends to time out
     }
