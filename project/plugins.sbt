@@ -36,7 +36,7 @@ addSbtPlugin("ch.epfl.scala" % "sbt-scalafix" % "0.14.10") // https://github.com
 addSbtPlugin("org.portable-scala" % "sbt-scalajs-crossproject" % "1.4.0") // https://github.com/portable-scala/sbt-crossproject
 addSbtPlugin("org.portable-scala" % "sbt-scala-native-crossproject" % "1.4.0") // -"-
 addSbtPlugin("org.scala-js" % "sbt-scalajs" % "1.23.0") // https://www.scala-js.org/
-addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.13") // https://github.com/scala-native/scala-native
+addSbtPlugin("org.scala-native" % "sbt-scala-native" % "0.5.14") // https://github.com/scala-native/scala-native
 addSbtPlugin("com.github.sbt" % "sbt-native-packager" % "1.13.0") // https://github.com/sbt/sbt-native-packager
 addSbtPlugin("com.eed3si9n" % "sbt-buildinfo" % "0.14.0") // https://github.com/sbt/sbt-buildinfo
 
